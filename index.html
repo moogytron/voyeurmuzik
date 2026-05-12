@@ -1,0 +1,863 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>VOYEUR MUZiK — Everything Future</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Share+Tech+Mono&family=Bebas+Neue&family=Rajdhani:wght@300;400;600&display=swap" rel="stylesheet" />
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--neon-pink:#ff0080;--neon-cyan:#00ffe7;--neon-purple:#bf00ff;--neon-yellow:#ffe600;--dark-bg:#04040a;--dark-mid:#0a0a16;--dark-surface:#0f0f1e;--text-dim:rgba(200,200,230,0.5)}
+html{scroll-behavior:smooth}
+body{background:var(--dark-bg);color:#e0e0f5;font-family:'Rajdhani',sans-serif;font-size:17px;line-height:1.6;overflow-x:hidden}
+body::after{content:'';position:fixed;inset:0;background:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(0,0,0,0.07) 2px,rgba(0,0,0,0.07) 4px);pointer-events:none;z-index:9999}
+body::before{content:'';position:fixed;inset:0;background-image:linear-gradient(rgba(0,255,231,0.03) 1px,transparent 1px),linear-gradient(90deg,rgba(0,255,231,0.03) 1px,transparent 1px);background-size:60px 60px;pointer-events:none;z-index:0}
+nav{position:fixed;top:0;left:0;right:0;z-index:1000;display:flex;align-items:center;justify-content:space-between;padding:18px 48px;background:rgba(4,4,10,0.88);backdrop-filter:blur(12px);border-bottom:1px solid rgba(0,255,231,0.1)}
+.nav-logo{font-family:'Orbitron',monospace;font-weight:900;font-size:1.05rem;letter-spacing:0.18em;color:var(--neon-cyan);text-shadow:0 0 18px rgba(0,255,231,0.6);text-decoration:none}
+.nav-logo span{color:var(--neon-pink)}
+.nav-links{display:flex;gap:28px;list-style:none}
+.nav-links a{font-family:'Share Tech Mono',monospace;font-size:0.7rem;letter-spacing:0.2em;color:var(--text-dim);text-decoration:none;text-transform:uppercase;transition:color 0.2s}
+.nav-links a:hover{color:var(--neon-cyan)}
+.nav-live{display:flex;align-items:center;gap:10px;font-family:'Share Tech Mono',monospace;font-size:0.72rem;letter-spacing:0.2em;color:var(--neon-pink)}
+.live-dot{width:8px;height:8px;border-radius:50%;background:var(--neon-pink);box-shadow:0 0 10px var(--neon-pink);animation:pulse-dot 1.4s ease-in-out infinite}
+@keyframes pulse-dot{0%,100%{opacity:1;transform:scale(1)}50%{opacity:0.4;transform:scale(0.7)}}
+.hero{position:relative;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:120px 40px 80px;z-index:1;overflow:hidden}
+.hero-bg-glow{position:absolute;inset:0;background:radial-gradient(ellipse 60% 50% at 50% 60%,rgba(191,0,255,0.12) 0%,transparent 70%),radial-gradient(ellipse 40% 40% at 20% 30%,rgba(0,255,231,0.07) 0%,transparent 60%),radial-gradient(ellipse 40% 40% at 80% 70%,rgba(255,0,128,0.07) 0%,transparent 60%);pointer-events:none}
+.hero-eyebrow{font-family:'Share Tech Mono',monospace;font-size:0.7rem;letter-spacing:0.35em;color:var(--neon-cyan);text-transform:uppercase;margin-bottom:28px;opacity:0;animation:fade-up 0.8s ease 0.2s forwards}
+.hero-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(5rem,14vw,13rem);line-height:0.88;letter-spacing:0.04em;color:#fff;opacity:0;animation:fade-up 0.8s ease 0.4s forwards}
+#glitchTitle span{display:inline-block;transition:none}.hero-title .v{color:var(--neon-cyan);text-shadow:0 0 40px rgba(0,255,231,0.5)}
+.hero-title .m{color:var(--neon-pink);text-shadow:0 0 40px rgba(255,0,128,0.5)}
+.hero-title-sub{font-family:'Orbitron',monospace;font-size:clamp(1rem,2.5vw,1.8rem);font-weight:400;letter-spacing:0.45em;color:var(--neon-purple);text-shadow:0 0 20px rgba(191,0,255,0.5);margin-top:6px;opacity:0;animation:fade-up 0.8s ease 0.55s forwards}
+.hero-tagline{font-weight:300;font-size:clamp(1rem,2vw,1.3rem);letter-spacing:0.12em;color:var(--text-dim);max-width:600px;margin:36px auto 0;opacity:0;animation:fade-up 0.8s ease 0.7s forwards}
+.hero-tagline em{font-style:normal;color:var(--neon-yellow)}
+.hero-ctas{display:flex;gap:20px;margin-top:52px;flex-wrap:wrap;justify-content:center;opacity:0;animation:fade-up 0.8s ease 0.9s forwards}
+.btn-primary{font-family:'Orbitron',monospace;font-size:0.75rem;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;text-decoration:none;padding:16px 40px;color:var(--dark-bg);background:var(--neon-cyan);border:none;clip-path:polygon(8px 0%,100% 0%,calc(100% - 8px) 100%,0% 100%);cursor:pointer;box-shadow:0 0 30px rgba(0,255,231,0.3)}
+.btn-secondary{font-family:'Orbitron',monospace;font-size:0.75rem;letter-spacing:0.2em;text-transform:uppercase;text-decoration:none;padding:15px 40px;color:var(--neon-pink);background:transparent;border:1px solid var(--neon-pink);clip-path:polygon(8px 0%,100% 0%,calc(100% - 8px) 100%,0% 100%);cursor:pointer}
+.hero-scroll-hint{position:absolute;bottom:36px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;font-family:'Share Tech Mono',monospace;font-size:0.6rem;letter-spacing:0.3em;color:var(--text-dim);opacity:0;animation:fade-up 1s ease 1.3s forwards}
+.scroll-line{width:1px;height:40px;background:linear-gradient(to bottom,var(--neon-cyan),transparent);animation:scroll-grow 1.6s ease-in-out infinite}
+@keyframes scroll-grow{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform:scaleY(1);transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+@keyframes fade-up{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+.ticker-wrap{position:relative;z-index:1;background:var(--neon-cyan);overflow:hidden;height:38px;display:flex;align-items:center}
+.ticker-inner{display:flex;animation:ticker-scroll 28s linear infinite;white-space:nowrap}
+.ticker-item{font-family:'Orbitron',monospace;font-size:0.62rem;font-weight:700;letter-spacing:0.22em;color:var(--dark-bg);text-transform:uppercase;padding:0 48px}
+.ticker-item::after{content:' ✦ '}
+@keyframes ticker-scroll{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+.section{position:relative;z-index:1;padding:100px 40px;max-width:1280px;margin:0 auto}
+.section-label{font-family:'Share Tech Mono',monospace;font-size:0.65rem;letter-spacing:0.4em;color:var(--neon-cyan);text-transform:uppercase;margin-bottom:14px;display:flex;align-items:center;gap:16px}
+.section-label::before{content:'';display:inline-block;width:40px;height:1px;background:var(--neon-cyan);box-shadow:0 0 8px var(--neon-cyan)}
+.section-heading{font-family:'Bebas Neue',sans-serif;font-size:clamp(2.5rem,5vw,4.5rem);line-height:1;letter-spacing:0.06em;color:#fff;margin-bottom:16px}
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-logo" href="#"><span>V</span>OYEUR <span>M</span>UZiK</a>
+  <ul class="nav-links">
+    <li><a href="#live">Live</a></li>
+    <li><a href="#programming">Programming</a></li>
+    <li><a href="#shows">Shows</a></li>
+    <li><a href="#yesteryear">Yesteryear</a></li>
+    <li><a href="#submit">Submit</a></li>
+  </ul>
+  <div style="display:flex;align-items:center;gap:20px">
+    <div style="display:flex;flex-direction:column;align-items:flex-end;gap:4px">
+    <button id="soundBtn" onclick="toggleSound()" style="font-family:'Share Tech Mono',monospace;font-size:0.62rem;letter-spacing:0.2em;color:rgba(200,200,230,0.4);background:transparent;border:1px solid rgba(200,200,230,0.15);padding:7px 14px;cursor:pointer;text-transform:uppercase;transition:all 0.2s">◎ SOUND OFF</button>
+    <span id="soundIndicator" style="font-family:'Share Tech Mono',monospace;font-size:0.48rem;letter-spacing:0.25em;color:var(--neon-purple);opacity:0;transition:opacity 0.5s;text-transform:uppercase"></span>
+  </div>
+    <div class="nav-live"><div class="live-dot"></div>STREAMING 24/7</div>
+  </div>
+</nav>
+
+<section class="hero" id="home">
+  <div class="hero-bg-glow"></div>
+  <p class="hero-eyebrow">24-Hour Music &amp; Visual Channel — YouTube</p>
+  <h1 class="hero-title" id="glitchTitle"><span class="v" id="gL0">V</span><span id="gL1">O</span><span id="gL2">Y</span><span id="gL3">E</span><span id="gL4">U</span><span id="gL5">R</span><br><span class="m" id="gL6">M</span><span id="gL7">U</span><span id="gL8">Z</span><span id="gL9">i</span><span id="gL10">K</span></h1>
+  <p class="hero-title-sub">EVERYTHING FUTURE</p>
+  <p class="hero-tagline">The new alternative voice in music, art, fashion &amp; digital culture.<br><em>Where visual insanity begins.</em></p>
+  <div class="hero-ctas">
+    <a class="btn-primary" href="https://youtube.com/@voyeurmuzik" target="_blank">Watch Live Now</a>
+    <a class="btn-secondary" href="#submit">Submit Your Art</a>
+  </div>
+  <div class="hero-scroll-hint"><div class="scroll-line"></div>Scroll</div>
+</section>
+
+<div class="ticker-wrap" aria-hidden="true">
+  <div class="ticker-inner">
+    <span class="ticker-item">Breaking New Artists</span>
+    <span class="ticker-item">Cutting Edge Visuals</span>
+    <span class="ticker-item">24/7 Live Stream</span>
+    <span class="ticker-item">Everything Future</span>
+    <span class="ticker-item">New Music Daily</span>
+    <span class="ticker-item">Visual Insanity</span>
+    <span class="ticker-item">Tomorrow's Sound Today</span>
+    <span class="ticker-item">Art / Fashion / Music</span>
+    <span class="ticker-item">Breaking New Artists</span>
+    <span class="ticker-item">Cutting Edge Visuals</span>
+    <span class="ticker-item">24/7 Live Stream</span>
+    <span class="ticker-item">Everything Future</span>
+    <span class="ticker-item">New Music Daily</span>
+    <span class="ticker-item">Visual Insanity</span>
+    <span class="ticker-item">Tomorrow's Sound Today</span>
+    <span class="ticker-item">Art / Fashion / Music</span>
+  </div>
+</div>
+
+<section id="live">
+  <div class="section">
+    <p class="section-label">On Air Now</p>
+    <h2 class="section-heading">LIVE CHANNEL</h2>
+    <p style="color:var(--text-dim);font-size:1rem;letter-spacing:.06em;max-width:560px;margin-bottom:48px">Streaming continuously — new artists, new visuals, new everything. Zero repeats. Zero mainstream. 100% future.</p>
+    <div style="border:1px solid rgba(0,255,231,0.15);background:var(--dark-surface)">
+      <div style="display:flex;align-items:center;justify-content:space-between;padding:16px 24px;border-bottom:1px solid rgba(0,255,231,0.08)">
+        <div style="display:flex;align-items:center;gap:8px;font-family:'Share Tech Mono',monospace;font-size:0.7rem;letter-spacing:0.2em;color:var(--neon-pink)">
+          <div class="live-dot"></div>LIVE NOW
+        </div>
+        <span style="font-family:'Orbitron',monospace;font-size:0.65rem;letter-spacing:0.25em;color:var(--text-dim)">VOYEUR MUZiK — 24HR CHANNEL</span>
+        <div style="display:flex;gap:10px">
+          <div style="width:10px;height:10px;border-radius:50%;background:rgba(255,0,128,0.4)"></div>
+          <div style="width:10px;height:10px;border-radius:50%;background:rgba(255,230,0,0.4)"></div>
+          <div style="width:10px;height:10px;border-radius:50%;background:rgba(0,255,231,0.4)"></div>
+        </div>
+      </div>
+      <div style="position:relative;width:100%;padding-bottom:56.25%;background:#000">
+        <iframe style="position:absolute;inset:0;width:100%;height:100%;border:none"
+          src="https://www.youtube.com/embed/live_stream?channel=UCxxxxxxxxxxxxxxxxxxxxxxxx&autoplay=1"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen title="VOYEUR MUZiK Live Stream"></iframe>
+      </div>
+      <div style="display:flex;justify-content:space-between;padding:14px 24px;border-top:1px solid rgba(0,255,231,0.08);font-family:'Share Tech Mono',monospace;font-size:0.65rem;letter-spacing:0.15em;color:var(--text-dim)">
+        <span>VOYEURMUZIK — STREAMING 24/7</span>
+        <span style="color:var(--neon-cyan)">youtube.com/@voyeurmuzik ↗</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="position:relative;z-index:1;padding:120px 40px;background:var(--dark-mid);border-top:1px solid rgba(191,0,255,0.1);border-bottom:1px solid rgba(191,0,255,0.1);text-align:center">
+  <p class="section-label" style="justify-content:center">The Vision</p>
+  <div style="font-family:'Bebas Neue',sans-serif;font-size:clamp(2.2rem,5vw,4rem);line-height:1.1;letter-spacing:0.08em;margin:24px 0 36px">
+    <span style="color:var(--neon-cyan)">Nothing Old.</span><br>
+    <span style="color:var(--neon-purple)">Everything New.</span><br>
+    <span style="color:var(--neon-yellow)">Everything Future.</span>
+  </div>
+  <p style="font-size:1.15rem;font-weight:300;color:var(--text-dim);max-width:680px;margin:0 auto;line-height:1.9;letter-spacing:0.04em">
+    VOYEUR MUZiK is the <strong style="color:var(--neon-pink)">new alternative voice</strong> to popular culture — breaking tomorrow's artists today. Dedicated solely to those who do nothing but create. Music videos, visual art, fashion, digital media — curated with one filter only: <strong style="color:var(--neon-pink)">is it the future?</strong>
+  </p>
+</section>
+
+
+<section id="programming">
+  <div class="section">
+    <p class="section-label">On The Channel</p>
+    <h2 class="section-heading">PROGRAMMING</h2>
+    <p style="color:var(--text-dim);font-size:1rem;letter-spacing:.06em;max-width:560px">Every block is curated. Every play is intentional. Nothing random. Nothing repeated.</p>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:2px;max-width:1280px;margin:0 auto;border:1px solid rgba(0,255,231,0.08)">
+    <div style="padding:44px 36px;background:var(--dark-surface);border-left:3px solid var(--neon-cyan)">
+      <div style="font-family:'Share Tech Mono',monospace;font-size:0.6rem;letter-spacing:0.3em;color:var(--neon-cyan);opacity:0.4;margin-bottom:20px">01 / CHANNEL CORE</div>
+      <h3 style="font-family:'Bebas Neue',sans-serif;font-size:2rem;letter-spacing:0.1em;color:#fff;margin-bottom:14px">Voyeur Curating</h3>
+      <p style="font-size:0.95rem;font-weight:300;color:var(--text-dim);line-height:1.75">The heartbeat of the channel. Music videos and visual content from artists who exist only on the frontier. No genre ceilings. No commercial compromises. Pure creative signal.</p>
+      <span style="display:inline-block;margin-top:24px;font-family:'Share Tech Mono',monospace;font-size:0.6rem;letter-spacing:0.25em;padding:6px 14px;border:1px solid var(--neon-cyan);color:var(--neon-cyan)">Always On</span>
+    </div>
+    <div style="padding:44px 36px;background:var(--dark-surface);border-left:3px solid var(--neon-pink)">
+      <div style="font-family:'Share Tech Mono',monospace;font-size:0.6rem;letter-spacing:0.3em;color:var(--neon-pink);opacity:0.4;margin-bottom:20px">02 / EMERGING</div>
+      <h3 style="font-family:'Bebas Neue',sans-serif;font-size:2rem;letter-spacing:0.1em;color:#fff;margin-bottom:14px">Breaking Artists</h3>
+      <p style="font-size:0.95rem;font-weight:300;color:var(--text-dim);line-height:1.75">Artists the world hasn't found yet. We find them first. Musicians, visual creators, digital artists, designers — if you're building something the world isn't ready for, this is where you live.</p>
+      <span style="display:inline-block;margin-top:24px;font-family:'Share Tech Mono',monospace;font-size:0.6rem;letter-spacing:0.25em;padding:6px 14px;border:1px solid var(--neon-pink);color:var(--neon-pink)">Discovery</span>
+    </div>
+    <div style="padding:44px 36px;background:var(--dark-surface);border-left:3px solid var(--neon-purple)">
+      <div style="font-family:'Share Tech Mono',monospace;font-size:0.6rem;letter-spacing:0.3em;color:var(--neon-purple);opacity:0.4;margin-bottom:20px">03 / ART &amp; FASHION</div>
+      <h3 style="font-family:'Bebas Neue',sans-serif;font-size:2rem;letter-spacing:0.1em;color:#fff;margin-bottom:14px">Visual Insanity</h3>
+      <p style="font-size:0.95rem;font-weight:300;color:var(--text-dim);line-height:1.75">Fashion films. Concept art. Digital media. Experimental visuals. Anything that shouldn't exist yet but does. We program the boundary between music and art as one continuous experience.</p>
+      <span style="display:inline-block;margin-top:24px;font-family:'Share Tech Mono',monospace;font-size:0.6rem;letter-spacing:0.25em;padding:6px 14px;border:1px solid var(--neon-purple);color:var(--neon-purple)">Visual Art</span>
+    </div>
+    <div style="padding:44px 36px;background:var(--dark-surface);border-left:3px solid var(--neon-yellow)">
+      <div style="font-family:'Share Tech Mono',monospace;font-size:0.6rem;letter-spacing:0.3em;color:var(--neon-yellow);opacity:0.4;margin-bottom:20px">04 / ARCHIVE</div>
+      <h3 style="font-family:'Bebas Neue',sans-serif;font-size:2rem;letter-spacing:0.1em;color:#fff;margin-bottom:14px">Yesteryear</h3>
+      <p style="font-size:0.95rem;font-weight:300;color:var(--text-dim);line-height:1.75">The only exception to the future-only rule. A dedicated block honoring the vanguard of the past — artists who were ahead of their time and never got their due.</p>
+      <span style="display:inline-block;margin-top:24px;font-family:'Share Tech Mono',monospace;font-size:0.6rem;letter-spacing:0.25em;padding:6px 14px;border:1px solid var(--neon-yellow);color:var(--neon-yellow)">Curated Archive</span>
+    </div>
+  </div>
+</section>
+
+<section id="shows" style="position:relative;z-index:1;background:var(--dark-bg);border-top:1px solid rgba(0,255,231,0.07);padding:100px 40px">
+  <div style="max-width:1280px;margin:0 auto">
+    <p class="section-label">On The Schedule</p>
+    <h2 class="section-heading">THE SHOWS</h2>
+    <p style="color:var(--text-dim);font-size:1rem;letter-spacing:.06em;max-width:600px;margin-bottom:60px">Named blocks. Defined vibes. Every hour of the day has a purpose — and a personality.</p>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:1px;background:rgba(0,255,231,0.06);border:1px solid rgba(0,255,231,0.06)">
+
+      <div style="background:var(--dark-bg);padding:36px 32px;border-left:3px solid #ffaa00">
+        <div style="font-family:'Share Tech Mono',monospace;font-size:0.58rem;letter-spacing:0.35em;color:#ffaa00;margin-bottom:14px">● DAILY / EARLY MORNING</div>
+        <h3 style="font-family:'Bebas Neue',sans-serif;font-size:1.9rem;letter-spacing:0.08em;color:#fff;margin-bottom:8px">Wake Up Call</h3>
+        <div style="font-family:'Orbitron',monospace;font-size:0.55rem;letter-spacing:0.2em;color:#ffaa00;opacity:0.7;margin-bottom:16px">EARLY MORNING VIDEOS EVERY DAY</div>
+        <p style="font-size:0.92rem;font-weight:300;color:var(--text-dim);line-height:1.7">The jolt you need to get up and running. High-energy music videos and visual art to kick-start your morning before the world catches up. No snooze button here.</p>
+        <span style="display:inline-block;margin-top:20px;font-family:'Share Tech Mono',monospace;font-size:0.58rem;letter-spacing:0.25em;padding:5px 12px;border:1px solid #ffaa00;color:#ffaa00;opacity:0.6">Every Morning</span>
+      </div>
+
+      <div style="background:var(--dark-bg);padding:36px 32px;border-left:3px solid var(--neon-cyan)">
+        <div style="font-family:'Share Tech Mono',monospace;font-size:0.58rem;letter-spacing:0.35em;color:var(--neon-cyan);margin-bottom:14px">● DAILY / EVENING</div>
+        <h3 style="font-family:'Bebas Neue',sans-serif;font-size:1.9rem;letter-spacing:0.08em;color:#fff;margin-bottom:8px">Weekday Wind Down</h3>
+        <div style="font-family:'Orbitron',monospace;font-size:0.55rem;letter-spacing:0.2em;color:var(--neon-cyan);opacity:0.7;margin-bottom:16px">CHILLAXING VIBES TO SOOTHE THE SAVAGE BEAST</div>
+        <p style="font-size:0.92rem;font-weight:300;color:var(--text-dim);line-height:1.7">When the grind stops, VOYEUR doesn't. Atmospheric, textural, hypnotic — the perfect come-down from whatever the day threw at you. Let the visuals do the work.</p>
+        <span style="display:inline-block;margin-top:20px;font-family:'Share Tech Mono',monospace;font-size:0.58rem;letter-spacing:0.25em;padding:5px 12px;border:1px solid var(--neon-cyan);color:var(--neon-cyan);opacity:0.6">Mon – Fri Evenings</span>
+      </div>
+
+      <div style="background:var(--dark-bg);padding:36px 32px;border-left:3px solid var(--neon-pink)">
+        <div style="font-family:'Share Tech Mono',monospace;font-size:0.58rem;letter-spacing:0.35em;color:var(--neon-pink);margin-bottom:14px">● MONDAY</div>
+        <h3 style="font-family:'Bebas Neue',sans-serif;font-size:1.9rem;letter-spacing:0.08em;color:#fff;margin-bottom:8px">Manic Monday</h3>
+        <div style="font-family:'Orbitron',monospace;font-size:0.55rem;letter-spacing:0.2em;color:var(--neon-pink);opacity:0.7;margin-bottom:16px">JUST WHEN YOU THOUGHT THE WEEKEND WAS OVER</div>
+        <p style="font-size:0.92rem;font-weight:300;color:var(--text-dim);line-height:1.7">The weekend isn't dead — it just moved to Monday. We open the week with the kind of energy that makes Tuesday jealous. High-velocity, high-impact, zero compromise.</p>
+        <span style="display:inline-block;margin-top:20px;font-family:'Share Tech Mono',monospace;font-size:0.58rem;letter-spacing:0.25em;padding:5px 12px;border:1px solid var(--neon-pink);color:var(--neon-pink);opacity:0.6">Mondays</span>
+      </div>
+
+      <div style="background:var(--dark-bg);padding:36px 32px;border-left:3px solid var(--neon-purple)">
+        <div style="font-family:'Share Tech Mono',monospace;font-size:0.58rem;letter-spacing:0.35em;color:var(--neon-purple);margin-bottom:14px">● WEDNESDAY</div>
+        <h3 style="font-family:'Bebas Neue',sans-serif;font-size:1.9rem;letter-spacing:0.08em;color:#fff;margin-bottom:8px">Midweek MK Ultra</h3>
+        <div style="font-family:'Orbitron',monospace;font-size:0.55rem;letter-spacing:0.2em;color:var(--neon-purple);opacity:0.7;margin-bottom:16px">SHOCK THERAPY TO PUSH YOU OVER THE HUMP</div>
+        <p style="font-size:0.92rem;font-weight:300;color:var(--text-dim);line-height:1.7">Wednesday is the wall. We blow through it. The most experimental, challenging, mind-bending content on the channel — curated to shatter the midweek malaise.</p>
+        <span style="display:inline-block;margin-top:20px;font-family:'Share Tech Mono',monospace;font-size:0.58rem;letter-spacing:0.25em;padding:5px 12px;border:1px solid var(--neon-purple);color:var(--neon-purple);opacity:0.6">Wednesdays</span>
+      </div>
+
+      <div style="background:var(--dark-bg);padding:36px 32px;border-left:3px solid var(--neon-yellow)">
+        <div style="font-family:'Share Tech Mono',monospace;font-size:0.58rem;letter-spacing:0.35em;color:var(--neon-yellow);margin-bottom:14px">● THURSDAY</div>
+        <h3 style="font-family:'Bebas Neue',sans-serif;font-size:1.9rem;letter-spacing:0.08em;color:#fff;margin-bottom:8px">Time Machine Thursday</h3>
+        <div style="font-family:'Orbitron',monospace;font-size:0.55rem;letter-spacing:0.2em;color:var(--neon-yellow);opacity:0.7;margin-bottom:16px">YESTERYEAR — THE FUTURE NEVER LOOKED SO BRIGHT</div>
+        <p style="font-size:0.92rem;font-weight:300;color:var(--text-dim);line-height:1.7">Our deep archive dive. The artists who were decades ahead of their time. The videos that should have broken the world but didn't. Thursday is where we correct the record.</p>
+        <span style="display:inline-block;margin-top:20px;font-family:'Share Tech Mono',monospace;font-size:0.58rem;letter-spacing:0.25em;padding:5px 12px;border:1px solid var(--neon-yellow);color:var(--neon-yellow);opacity:0.6">Thursdays</span>
+      </div>
+
+      <div style="background:var(--dark-bg);padding:36px 32px;border-left:3px solid #00ff88">
+        <div style="font-family:'Share Tech Mono',monospace;font-size:0.58rem;letter-spacing:0.35em;color:#00ff88;margin-bottom:14px">● FRIDAY</div>
+        <h3 style="font-family:'Bebas Neue',sans-serif;font-size:1.9rem;letter-spacing:0.08em;color:#fff;margin-bottom:8px">Future Friday</h3>
+        <div style="font-family:'Orbitron',monospace;font-size:0.55rem;letter-spacing:0.2em;color:#00ff88;opacity:0.7;margin-bottom:16px">PLAYING NOTHING BUT BRAND NEW FUTURE MUSIC</div>
+        <p style="font-size:0.92rem;font-weight:300;color:var(--text-dim);line-height:1.7">Friday belongs to what's next. Freshest drops, newest faces, most forward-thinking sounds on the planet — all of it, all day. You heard it here first. You always will.</p>
+        <span style="display:inline-block;margin-top:20px;font-family:'Share Tech Mono',monospace;font-size:0.58rem;letter-spacing:0.25em;padding:5px 12px;border:1px solid #00ff88;color:#00ff88;opacity:0.6">Fridays</span>
+      </div>
+
+      <div style="background:var(--dark-bg);padding:36px 32px;border-left:3px solid #cc44ff">
+        <div style="font-family:'Share Tech Mono',monospace;font-size:0.58rem;letter-spacing:0.35em;color:#cc44ff;margin-bottom:14px">● DAILY / LATE NIGHT</div>
+        <h3 style="font-family:'Bebas Neue',sans-serif;font-size:1.9rem;letter-spacing:0.08em;color:#fff;margin-bottom:8px">Midnight Express</h3>
+        <div style="font-family:'Orbitron',monospace;font-size:0.55rem;letter-spacing:0.2em;color:#cc44ff;opacity:0.7;margin-bottom:16px">DOUBLE-DOWN SHOCK TREATMENT FOR INSOMNIACS</div>
+        <p style="font-size:0.92rem;font-weight:300;color:var(--text-dim);line-height:1.7">When the sane go to sleep, we go deeper. After-midnight programming for the wired, the restless, and the creatively possessed. If you're still up, this is where you belong.</p>
+        <span style="display:inline-block;margin-top:20px;font-family:'Share Tech Mono',monospace;font-size:0.58rem;letter-spacing:0.25em;padding:5px 12px;border:1px solid #cc44ff;color:#cc44ff;opacity:0.6">Nightly / After Midnight</span>
+      </div>
+
+      <div style="background:#0a0008;padding:36px 32px;border-left:3px solid var(--neon-pink)">
+        <div style="font-family:'Share Tech Mono',monospace;font-size:0.58rem;letter-spacing:0.35em;color:var(--neon-pink);margin-bottom:14px">● SAT – SUN / 48 HOURS</div>
+        <h3 style="font-family:'Bebas Neue',sans-serif;font-size:1.9rem;letter-spacing:0.08em;color:#fff;margin-bottom:8px">Weekend Warriors</h3>
+        <div style="font-family:'Orbitron',monospace;font-size:0.55rem;letter-spacing:0.2em;color:var(--neon-pink);opacity:0.7;margin-bottom:16px">48 HOURS OF BALLS TO THE WALL VISUAL MAYHEM</div>
+        <p style="font-size:0.92rem;font-weight:300;color:var(--text-dim);line-height:1.7">Two days. No rules. No mercy. The most relentless, full-tilt programming block on any channel anywhere — music videos, art films, and visual chaos back to back. Take no prisoners.</p>
+        <span style="display:inline-block;margin-top:20px;font-family:'Share Tech Mono',monospace;font-size:0.58rem;letter-spacing:0.25em;padding:5px 12px;border:1px solid var(--neon-pink);color:var(--neon-pink);opacity:0.6">Sat &amp; Sun — All Day</span>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="submit" style="position:relative;z-index:1;background:var(--dark-mid);border-top:1px solid rgba(255,0,128,0.1);padding:120px 40px">
+  <div style="max-width:700px;margin:0 auto;text-align:center">
+    <p class="section-label" style="justify-content:center">Artists &amp; Creators</p>
+    <h2 class="section-heading">SUBMIT YOUR WORK</h2>
+    <p style="color:var(--text-dim);font-size:1rem;letter-spacing:.06em;line-height:1.85;margin-top:14px">Are you building something the world isn't ready for?<br>We are. Send us your music videos, visual art, and experimental content.</p>
+    <form style="margin-top:52px;display:flex;flex-direction:column;gap:16px" onsubmit="handleSubmit(event)">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+        <input type="text" placeholder="Artist / Band Name" required style="background:rgba(255,255,255,0.03);border:1px solid rgba(0,255,231,0.12);color:#e0e0f5;font-family:'Rajdhani',sans-serif;font-size:0.95rem;padding:14px 18px;outline:none;width:100%"/>
+        <input type="email" placeholder="Email Address" required style="background:rgba(255,255,255,0.03);border:1px solid rgba(0,255,231,0.12);color:#e0e0f5;font-family:'Rajdhani',sans-serif;font-size:0.95rem;padding:14px 18px;outline:none;width:100%"/>
+      </div>
+      <input type="url" placeholder="YouTube / Vimeo link to your work" required style="background:rgba(255,255,255,0.03);border:1px solid rgba(0,255,231,0.12);color:#e0e0f5;font-family:'Rajdhani',sans-serif;font-size:0.95rem;padding:14px 18px;outline:none;width:100%"/>
+      <select style="background:#0f0f1e;border:1px solid rgba(0,255,231,0.12);color:#e0e0f5;font-family:'Rajdhani',sans-serif;font-size:0.95rem;padding:14px 18px;outline:none;width:100%;-webkit-appearance:none">
+        <option value="" disabled selected>Category</option>
+        <option>Music Video</option>
+        <option>Visual Art / Film</option>
+        <option>Fashion Film</option>
+        <option>Experimental / Digital</option>
+        <option>Band / Artist (Emerging)</option>
+        <option>Yesteryear Submission</option>
+      </select>
+      <textarea placeholder="Tell us about your work — why does it belong on VOYEUR MUZiK?" rows="4" style="background:rgba(255,255,255,0.03);border:1px solid rgba(0,255,231,0.12);color:#e0e0f5;font-family:'Rajdhani',sans-serif;font-size:0.95rem;padding:14px 18px;outline:none;width:100%;resize:vertical"></textarea>
+      <button type="submit" id="submitBtn" style="font-family:'Orbitron',monospace;font-size:0.75rem;font-weight:700;letter-spacing:0.25em;text-transform:uppercase;padding:18px 48px;background:var(--neon-pink);color:var(--dark-bg);border:none;cursor:pointer;clip-path:polygon(10px 0%,100% 0%,calc(100% - 10px) 100%,0% 100%);box-shadow:0 0 30px rgba(255,0,128,0.25);width:100%">Transmit Submission</button>
+    </form>
+  </div>
+</section>
+
+<footer style="position:relative;z-index:1;padding:60px 48px 40px;border-top:1px solid rgba(0,255,231,0.08);display:flex;flex-direction:column;align-items:center;gap:28px">
+  <div style="font-family:'Orbitron',monospace;font-weight:900;font-size:1rem;letter-spacing:0.2em;color:var(--neon-cyan)"><span style="color:var(--neon-pink)">V</span>OYEUR <span style="color:var(--neon-pink)">M</span>UZiK</div>
+  <div style="display:flex;gap:32px;flex-wrap:wrap;justify-content:center">
+    <a href="#live" style="font-family:'Share Tech Mono',monospace;font-size:0.65rem;letter-spacing:0.2em;color:var(--text-dim);text-decoration:none;text-transform:uppercase">Watch Live</a>
+    <a href="#programming" style="font-family:'Share Tech Mono',monospace;font-size:0.65rem;letter-spacing:0.2em;color:var(--text-dim);text-decoration:none;text-transform:uppercase">Programming</a>
+    <a href="#shows" style="font-family:'Share Tech Mono',monospace;font-size:0.65rem;letter-spacing:0.2em;color:var(--text-dim);text-decoration:none;text-transform:uppercase">Shows</a>
+    <a href="#submit" style="font-family:'Share Tech Mono',monospace;font-size:0.65rem;letter-spacing:0.2em;color:var(--text-dim);text-decoration:none;text-transform:uppercase">Submit</a>
+    <a href="https://youtube.com/@voyeurmuzik" target="_blank" style="font-family:'Share Tech Mono',monospace;font-size:0.65rem;letter-spacing:0.2em;color:var(--text-dim);text-decoration:none;text-transform:uppercase">YouTube</a>
+  </div>
+  <p style="font-family:'Share Tech Mono',monospace;font-size:0.6rem;letter-spacing:0.2em;color:rgba(200,200,230,0.2);text-transform:uppercase">&copy; 2026 VOYEUR MUZiK — Everything Future — All Rights Reserved</p>
+</footer>
+
+<script>
+function handleSubmit(e){
+  e.preventDefault();
+  var btn=document.getElementById('submitBtn');
+  btn.textContent='TRANSMISSION RECEIVED ❖';
+  btn.style.background='var(--neon-cyan)';
+  if(soundOn) playTransmitSound();
+  setTimeout(function(){btn.textContent='Transmit Submission';btn.style.background='var(--neon-pink)';e.target.reset();},3000);
+}
+
+// ================================================================
+// VOYEUR MUZiK — LIVING RADIO ENGINE
+// Constantly morphing: static > station scan > signal lock >
+// distortion burst > deep space drift > repeat, never the same
+// ================================================================
+
+var AudioContext = window.AudioContext || window.webkitAudioContext;
+var ctx = null;
+var soundOn = false;
+var engineNodes = [];
+var engineTimers = [];
+var stateTimer = null;
+var masterGain = null;
+
+function getCtx() {
+  if (!ctx) ctx = new AudioContext();
+  if (ctx.state === 'suspended') ctx.resume();
+  return ctx;
+}
+
+function killAll() {
+  engineTimers.forEach(function(t){ clearTimeout(t); clearInterval(t); });
+  engineTimers = [];
+  engineNodes.forEach(function(n){
+    try { if(n.stop) n.stop(0); } catch(e){}
+    try { n.disconnect(); } catch(e){}
+  });
+  engineNodes = [];
+  if(stateTimer) { clearTimeout(stateTimer); stateTimer = null; }
+}
+
+function makeMaster() {
+  var ac = getCtx();
+  masterGain = ac.createGain();
+  masterGain.gain.value = 0.7;
+  masterGain.connect(ac.destination);
+  engineNodes.push(masterGain);
+}
+
+// ---- NOISE SOURCE (reusable white noise buffer) ----
+function makeNoise(ac, duration) {
+  var sz = Math.ceil(ac.sampleRate * Math.min(duration, 4));
+  var buf = ac.createBuffer(1, sz, ac.sampleRate);
+  var d = buf.getChannelData(0);
+  for(var i=0;i<sz;i++) d[i] = Math.random()*2-1;
+  var src = ac.createBufferSource();
+  src.buffer = buf;
+  src.loop = true;
+  return src;
+}
+
+// ---- STATE: DEEP STATIC — hiss and crackle between stations ----
+function stateDeepStatic(duration) {
+  var ac = getCtx();
+  var nodes = [];
+
+  // broadband hiss
+  var noise = makeNoise(ac, 4);
+  var hpf = ac.createBiquadFilter(); hpf.type='highpass'; hpf.frequency.value=600;
+  var lpf = ac.createBiquadFilter(); lpf.type='lowpass'; lpf.frequency.value=5000;
+  var g = ac.createGain();
+  g.gain.setValueAtTime(0, ac.currentTime);
+  g.gain.linearRampToValueAtTime(0.22, ac.currentTime+0.4);
+  g.gain.linearRampToValueAtTime(0.18, ac.currentTime+duration-0.3);
+  g.gain.linearRampToValueAtTime(0, ac.currentTime+duration);
+  noise.connect(hpf); hpf.connect(lpf); lpf.connect(g); g.connect(masterGain);
+  noise.start();
+  nodes.push(noise, g);
+
+  // random crackle pops
+  function crackle() {
+    if(!soundOn) return;
+    var ac2 = getCtx();
+    var cn = makeNoise(ac2, 0.05);
+    var cf = ac2.createBiquadFilter(); cf.type='bandpass';
+    cf.frequency.value = 800 + Math.random()*3000;
+    cf.Q.value = 0.5;
+    var cg = ac2.createGain();
+    cg.gain.setValueAtTime(Math.random()*0.3, ac2.currentTime);
+    cg.gain.exponentialRampToValueAtTime(0.0001, ac2.currentTime+0.08);
+    cn.connect(cf); cf.connect(cg); cg.connect(masterGain);
+    cn.start(); cn.stop(ac2.currentTime+0.08);
+    engineNodes.push(cn, cg);
+    var nextMs = 100 + Math.random()*600;
+    var t = setTimeout(crackle, nextMs);
+    engineTimers.push(t);
+  }
+  crackle();
+
+  // low sub rumble
+  var sub = ac.createOscillator(); sub.type='sawtooth';
+  sub.frequency.value = 30 + Math.random()*20;
+  var subLpf = ac.createBiquadFilter(); subLpf.type='lowpass'; subLpf.frequency.value=80;
+  var subG = ac.createGain();
+  subG.gain.setValueAtTime(0.03, ac.currentTime);
+  subG.gain.linearRampToValueAtTime(0, ac.currentTime+duration);
+  sub.connect(subLpf); subLpf.connect(subG); subG.connect(masterGain);
+  sub.start(); sub.stop(ac.currentTime+duration);
+  nodes.push(sub, subG);
+
+  nodes.forEach(function(n){ engineNodes.push(n); });
+}
+
+// ---- STATE: STATION SCAN — sweeping through frequencies ----
+function stateStationScan(duration) {
+  var ac = getCtx();
+  var numSweeps = 3 + Math.floor(Math.random()*4);
+  var sweepTime = duration / numSweeps;
+
+  for(var s=0; s<numSweeps; s++) {
+    (function(idx) {
+      var startT = ac.currentTime + idx * sweepTime;
+      var endT = startT + sweepTime * 0.85;
+
+      // sweep oscillator
+      var osc = ac.createOscillator();
+      osc.type = ['sine','sawtooth','triangle'][Math.floor(Math.random()*3)];
+      var startFreq = 150 + Math.random()*200;
+      var endFreq = startFreq + 800 + Math.random()*2000;
+      osc.frequency.setValueAtTime(startFreq, startT);
+      osc.frequency.exponentialRampToValueAtTime(endFreq, endT);
+
+      // bandpass filter sweeps with it
+      var bpf = ac.createBiquadFilter(); bpf.type='bandpass'; bpf.Q.value=6;
+      bpf.frequency.setValueAtTime(startFreq, startT);
+      bpf.frequency.exponentialRampToValueAtTime(endFreq, endT);
+
+      var g = ac.createGain();
+      g.gain.setValueAtTime(0, startT);
+      g.gain.linearRampToValueAtTime(0.25, startT+0.08);
+      g.gain.linearRampToValueAtTime(0.2, endT-0.1);
+      g.gain.linearRampToValueAtTime(0, endT);
+
+      osc.connect(bpf); bpf.connect(g); g.connect(masterGain);
+      osc.start(startT); osc.stop(endT+0.05);
+      engineNodes.push(osc, g);
+
+      // brief signal glimpses — ghost stations
+      if(Math.random() > 0.4) {
+        var ghostT = startT + sweepTime * (0.3 + Math.random()*0.4);
+        var ghostOsc = ac.createOscillator();
+        ghostOsc.type = 'sine';
+        ghostOsc.frequency.value = 300 + Math.random()*800;
+        var ghostG = ac.createGain();
+        ghostG.gain.setValueAtTime(0, ghostT);
+        ghostG.gain.linearRampToValueAtTime(0.12, ghostT+0.05);
+        ghostG.gain.linearRampToValueAtTime(0, ghostT+0.18);
+        ghostOsc.connect(ghostG); ghostG.connect(masterGain);
+        ghostOsc.start(ghostT); ghostOsc.stop(ghostT+0.2);
+        engineNodes.push(ghostOsc, ghostG);
+      }
+    })(s);
+  }
+
+  // underlying static during scan
+  var noise = makeNoise(ac, duration);
+  var nf = ac.createBiquadFilter(); nf.type='bandpass'; nf.frequency.value=2000; nf.Q.value=0.3;
+  var ng = ac.createGain();
+  ng.gain.setValueAtTime(0.08, ac.currentTime);
+  ng.gain.linearRampToValueAtTime(0, ac.currentTime+duration);
+  noise.connect(nf); nf.connect(ng); ng.connect(masterGain);
+  noise.start(); noise.stop(ac.currentTime+duration);
+  engineNodes.push(noise, ng);
+}
+
+// ---- STATE: SIGNAL LOCK — tuned into something, brief clarity ----
+function stateSignalLock(duration) {
+  var ac = getCtx();
+  // carrier tone — sounds like actual broadcast
+  var carrier = ac.createOscillator();
+  carrier.type = 'sine';
+  var freq = [440,528,396,660,330][Math.floor(Math.random()*5)];
+  carrier.frequency.value = freq;
+
+  // AM-style modulation
+  var modOsc = ac.createOscillator();
+  modOsc.type = 'sine';
+  modOsc.frequency.value = 2 + Math.random()*4;
+  var modGain = ac.createGain();
+  modGain.gain.value = 0.3;
+  modOsc.connect(modGain);
+  modGain.connect(carrier.frequency);
+
+  var carrierGain = ac.createGain();
+  carrierGain.gain.setValueAtTime(0, ac.currentTime);
+  carrierGain.gain.linearRampToValueAtTime(0.18, ac.currentTime+0.15);
+  carrierGain.gain.setValueAtTime(0.18, ac.currentTime+duration-0.3);
+  carrierGain.gain.linearRampToValueAtTime(0, ac.currentTime+duration);
+
+  // harmonic overtone
+  var harm = ac.createOscillator();
+  harm.type = 'sine';
+  harm.frequency.value = freq * 1.5;
+  var harmG = ac.createGain();
+  harmG.gain.value = 0.06;
+
+  // subtle noise underneath
+  var noise = makeNoise(ac, duration);
+  var nLpf = ac.createBiquadFilter(); nLpf.type='lowpass'; nLpf.frequency.value=800;
+  var nG = ac.createGain(); nG.gain.value = 0.04;
+
+  carrier.connect(carrierGain); carrierGain.connect(masterGain);
+  harm.connect(harmG); harmG.connect(masterGain);
+  noise.connect(nLpf); nLpf.connect(nG); nG.connect(masterGain);
+
+  carrier.start(); carrier.stop(ac.currentTime+duration);
+  modOsc.start(); modOsc.stop(ac.currentTime+duration);
+  harm.start(); harm.stop(ac.currentTime+duration);
+  noise.start(); noise.stop(ac.currentTime+duration);
+  engineNodes.push(carrier, modOsc, harm, noise, carrierGain, harmG, nG);
+}
+
+// ---- STATE: DIGITAL DISTORTION — glitch, bitcrush, chaos ----
+function stateDistortion(duration) {
+  var ac = getCtx();
+  var glitchCount = 4 + Math.floor(Math.random()*6);
+  var spacing = duration / glitchCount;
+
+  for(var i=0; i<glitchCount; i++) {
+    (function(idx) {
+      var t = ac.currentTime + idx * spacing * (0.6 + Math.random()*0.8);
+      var freq = [110,220,440,880,1760,3520][Math.floor(Math.random()*6)];
+
+      var osc = ac.createOscillator();
+      osc.type = Math.random()>0.5 ? 'square' : 'sawtooth';
+      osc.frequency.value = freq;
+
+      // waveshaper distortion
+      var dist = ac.createWaveShaper();
+      var amount = 200 + Math.random()*600;
+      var curve = new Float32Array(512);
+      for(var j=0;j<512;j++) {
+        var x = (j*2)/512-1;
+        curve[j] = (Math.PI+amount)*x/(Math.PI+amount*Math.abs(x));
+      }
+      dist.curve = curve;
+
+      var g = ac.createGain();
+      var glitchDur = 0.03 + Math.random()*0.12;
+      g.gain.setValueAtTime(0.15, t);
+      g.gain.exponentialRampToValueAtTime(0.001, t+glitchDur);
+
+      // pitch drop / stutter effect
+      osc.frequency.setValueAtTime(freq, t);
+      if(Math.random()>0.5) osc.frequency.exponentialRampToValueAtTime(freq*0.5, t+glitchDur);
+
+      osc.connect(dist); dist.connect(g); g.connect(masterGain);
+      osc.start(t); osc.stop(t+glitchDur+0.02);
+      engineNodes.push(osc, g);
+    })(i);
+  }
+
+  // digital noise burst
+  var noise = makeNoise(ac, 0.2);
+  var nhpf = ac.createBiquadFilter(); nhpf.type='highpass'; nhpf.frequency.value=4000;
+  var ng = ac.createGain();
+  ng.gain.setValueAtTime(0.15, ac.currentTime);
+  ng.gain.exponentialRampToValueAtTime(0.001, ac.currentTime+duration);
+  noise.connect(nhpf); nhpf.connect(ng); ng.connect(masterGain);
+  noise.start(); noise.stop(ac.currentTime+duration);
+  engineNodes.push(noise, ng);
+}
+
+// ---- STATE: DEEP SPACE DRIFT — ethereal, cosmic, floating ----
+function stateDeepSpace(duration) {
+  var ac = getCtx();
+
+  // slowly evolving pad — multiple detuned oscillators
+  var baseFreq = [55,73,82,110][Math.floor(Math.random()*4)];
+  var oscCount = 4;
+  for(var i=0; i<oscCount; i++) {
+    (function(idx) {
+      var osc = ac.createOscillator();
+      osc.type = 'sine';
+      var detune = (idx - oscCount/2) * 8 + (Math.random()*4-2);
+      osc.frequency.value = baseFreq + detune;
+      osc.detune.value = detune * 10;
+
+      var g = ac.createGain();
+      g.gain.setValueAtTime(0, ac.currentTime);
+      g.gain.linearRampToValueAtTime(0.06, ac.currentTime+1.5);
+      g.gain.linearRampToValueAtTime(0.04, ac.currentTime+duration-1);
+      g.gain.linearRampToValueAtTime(0, ac.currentTime+duration);
+
+      // slow LFO per oscillator
+      var lfo = ac.createOscillator();
+      lfo.type = 'sine';
+      lfo.frequency.value = 0.1 + Math.random()*0.3;
+      var lfoG = ac.createGain();
+      lfoG.gain.value = 1 + Math.random()*3;
+      lfo.connect(lfoG); lfoG.connect(osc.frequency);
+      lfo.start(); lfo.stop(ac.currentTime+duration);
+
+      osc.connect(g); g.connect(masterGain);
+      osc.start(); osc.stop(ac.currentTime+duration);
+      engineNodes.push(osc, lfo, g);
+    })(i);
+  }
+
+  // high shimmer
+  var shimmer = ac.createOscillator();
+  shimmer.type = 'sine';
+  shimmer.frequency.value = 6000 + Math.random()*2000;
+  var shimG = ac.createGain();
+  shimG.gain.setValueAtTime(0, ac.currentTime);
+  shimG.gain.linearRampToValueAtTime(0.018, ac.currentTime+2);
+  shimG.gain.linearRampToValueAtTime(0, ac.currentTime+duration);
+  shimmer.connect(shimG); shimG.connect(masterGain);
+  shimmer.start(); shimmer.stop(ac.currentTime+duration);
+  engineNodes.push(shimmer, shimG);
+}
+
+// ---- STATE: FREQUENCY BURST — rapid fire freq modulation ----
+function stateFreqBurst(duration) {
+  var ac = getCtx();
+  var osc = ac.createOscillator();
+  osc.type = 'sawtooth';
+
+  // rapid FM modulation
+  var modOsc = ac.createOscillator();
+  modOsc.type = 'sine';
+  modOsc.frequency.value = 8 + Math.random()*30;
+  var modAmt = ac.createGain();
+  modAmt.gain.value = 200 + Math.random()*800;
+  modOsc.connect(modAmt);
+  modAmt.connect(osc.frequency);
+
+  osc.frequency.value = 200 + Math.random()*400;
+
+  var filt = ac.createBiquadFilter();
+  filt.type = 'bandpass';
+  filt.frequency.value = 800;
+  filt.Q.value = 3;
+  // sweep the filter too
+  filt.frequency.setValueAtTime(300, ac.currentTime);
+  filt.frequency.exponentialRampToValueAtTime(4000, ac.currentTime+duration);
+
+  var g = ac.createGain();
+  g.gain.setValueAtTime(0, ac.currentTime);
+  g.gain.linearRampToValueAtTime(0.2, ac.currentTime+0.1);
+  g.gain.setValueAtTime(0.2, ac.currentTime+duration-0.2);
+  g.gain.linearRampToValueAtTime(0, ac.currentTime+duration);
+
+  osc.connect(filt); filt.connect(g); g.connect(masterGain);
+  modOsc.start(); modOsc.stop(ac.currentTime+duration);
+  osc.start(); osc.stop(ac.currentTime+duration);
+  engineNodes.push(osc, modOsc, g);
+}
+
+// ---- MASTER SEQUENCER — picks states, never repeats same twice ----
+var states = ['static','scan','lock','distortion','space','burst'];
+var lastState = '';
+var stateWeights = { static:3, scan:3, lock:2, distortion:2, space:2, burst:2 };
+
+function pickNextState() {
+  var pool = [];
+  states.forEach(function(s) {
+    if(s === lastState) return;
+    var w = stateWeights[s];
+    for(var i=0;i<w;i++) pool.push(s);
+  });
+  return pool[Math.floor(Math.random()*pool.length)];
+}
+
+function runState() {
+  if(!soundOn) return;
+  var state = pickNextState();
+  lastState = state;
+  var duration = 2.5 + Math.random()*4.5;
+
+  switch(state) {
+    case 'static':      stateDeepStatic(duration); break;
+    case 'scan':        stateStationScan(duration); break;
+    case 'lock':        stateSignalLock(duration); break;
+    case 'distortion':  stateDistortion(duration); break;
+    case 'space':       stateDeepSpace(duration); break;
+    case 'burst':       stateFreqBurst(duration); break;
+  }
+
+  // update the indicator
+  var indicators = { static:'▓ STATIC', scan:'⟿ SCANNING', lock:'◉ LOCKED', distortion:'▒ GLITCH', space:'∿ DEEP SPACE', burst:'≋ FREQ BURST' };
+  var indicator = document.getElementById('soundIndicator');
+  if(indicator) indicator.textContent = indicators[state] || '';
+
+  // schedule next state with slight overlap for smooth transition
+  var nextIn = (duration - 0.3) * 1000;
+  stateTimer = setTimeout(function() {
+    if(soundOn) runState();
+  }, nextIn);
+  engineTimers.push(stateTimer);
+}
+
+// ---- INTERACTION SOUNDS ----
+function playTransmitSound() {
+  var ac = getCtx();
+  [0, 0.1, 0.18, 0.28, 0.34].forEach(function(t) {
+    var osc = ac.createOscillator();
+    var g = ac.createGain();
+    osc.type = 'sine';
+    osc.frequency.value = 1200;
+    var st = ac.currentTime + t;
+    g.gain.setValueAtTime(0.2, st);
+    g.gain.exponentialRampToValueAtTime(0.001, st+0.07);
+    osc.connect(g); g.connect(ac.destination);
+    osc.start(st); osc.stop(st+0.08);
+  });
+}
+
+// ---- TOGGLE ----
+function toggleSound() {
+  var btn = document.getElementById('soundBtn');
+  var indicator = document.getElementById('soundIndicator');
+  if (!soundOn) {
+    soundOn = true;
+    makeMaster();
+    runState();
+    btn.textContent = '◉ SOUND ON';
+    btn.style.color = 'var(--neon-cyan)';
+    btn.style.borderColor = 'rgba(0,255,231,0.5)';
+    if(indicator) indicator.style.opacity = '1';
+  } else {
+    soundOn = false;
+    if(stateTimer) clearTimeout(stateTimer);
+    killAll();
+    if(ctx) { ctx.close(); ctx = null; }
+    btn.textContent = '◎ SOUND OFF';
+    btn.style.color = 'rgba(200,200,230,0.4)';
+    btn.style.borderColor = 'rgba(200,200,230,0.15)';
+    if(indicator) { indicator.textContent = ''; indicator.style.opacity = '0'; }
+  }
+}
+
+document.addEventListener('DOMContentLoaded', function() {
+  document.querySelectorAll('.btn-primary, .btn-secondary').forEach(function(b) {
+    b.addEventListener('click', function() { if(soundOn) playTransmitSound(); });
+  });
+});
+
+
+// ================================================================
+// VOYEUR MUZiK TITLE GLITCH — letter-level, always returns clean
+// ================================================================
+(function() {
+  var letters = ['gL0','gL1','gL2','gL3','gL4','gL5','gL6','gL7','gL8','gL9','gL10'];
+  var origText = ['V','O','Y','E','U','R','M','U','Z','i','K'];
+
+  // Glitch character pools
+  var glitchChars = '▓▒░█▄▀■□▪▫◆◇○●XZWV01∆∇⌂⌘⌥⊗⊘⊙⟂⟃⟄⟆';
+
+  var running = false;
+
+  function getRandom(arr) {
+    return arr[Math.floor(Math.random() * arr.length)];
+  }
+
+  function glitchLetter(id, orig) {
+    var el = document.getElementById(id);
+    if (!el) return;
+
+    // save original style
+    var origColor = el.style.color || '';
+    var origTransform = el.style.transform || '';
+    var origOpacity = el.style.opacity || '';
+    var origFilter = el.style.filter || '';
+
+    // How long the full glitch event lasts: 300-700ms
+    var totalDuration = 300 + Math.random() * 400;
+    var startTime = Date.now();
+    var glitchInterval;
+
+    // rapid-fire character swap during the glitch window
+    glitchInterval = setInterval(function() {
+      var elapsed = Date.now() - startTime;
+      var progress = elapsed / totalDuration;
+
+      if (progress >= 1) {
+        // SNAP BACK — restore perfectly
+        clearInterval(glitchInterval);
+        el.textContent = orig;
+        el.style.transform = origTransform;
+        el.style.opacity   = origOpacity;
+        el.style.filter    = origFilter;
+        el.style.color     = origColor;
+        el.style.textShadow = '';
+        el.style.display   = '';
+        return;
+      }
+
+      // Random glitch char swap
+      if (Math.random() < 0.6) {
+        el.textContent = getRandom(glitchChars.split(''));
+      } else {
+        el.textContent = orig; // flicker back to real char briefly
+      }
+
+      // Random micro-displacement
+      var dx = (Math.random() - 0.5) * 12;
+      var dy = (Math.random() - 0.5) * 8;
+      el.style.transform = 'translate(' + dx + 'px,' + dy + 'px)';
+
+      // Random opacity flicker
+      el.style.opacity = (0.3 + Math.random() * 0.7).toString();
+
+      // Random color flash between neon colors
+      var colors = ['#ff0080','#00ffe7','#bf00ff','#ffe600','#ffffff'];
+      if (Math.random() < 0.4) {
+        el.style.color = getRandom(colors);
+        el.style.textShadow = '0 0 20px ' + getRandom(colors);
+      }
+
+      // Occasional skew/scale
+      if (Math.random() < 0.2) {
+        var scaleX = 0.7 + Math.random() * 0.7;
+        var skew   = (Math.random() - 0.5) * 20;
+        el.style.transform += ' scaleX(' + scaleX + ') skewX(' + skew + 'deg)';
+      }
+
+    }, 40); // fires every 40ms = ~25fps during glitch
+  }
+
+  function runLoop() {
+    if (!running) return;
+
+    // Pick 1-2 random letters to glitch
+    var shuffled = letters.slice().sort(function() { return Math.random() - 0.5; });
+    var count = Math.random() < 0.3 ? 2 : 1;
+
+    for (var i = 0; i < count; i++) {
+      (function(idx) {
+        // stagger multiple letter glitches slightly
+        setTimeout(function() {
+          glitchLetter(shuffled[idx], origText[letters.indexOf(shuffled[idx])]);
+        }, idx * (80 + Math.random() * 120));
+      })(i);
+    }
+
+    // Schedule next glitch: 2 to 3.5 seconds
+    var nextIn = 2000 + Math.random() * 1500;
+    setTimeout(runLoop, nextIn);
+  }
+
+  function start() {
+    running = true;
+    // first glitch fires after 1.5s so page settles first
+    setTimeout(runLoop, 1500);
+  }
+
+  // Wait for fonts then start
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(start);
+  } else {
+    window.addEventListener('load', start);
+  }
+
+})();
+</script>
+</body>
+</html>
